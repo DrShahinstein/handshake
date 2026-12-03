@@ -1,6 +1,6 @@
 # handshake
 
-A small, from-scratch implementation of **UDP NAT traversal**.
+A small, from-scratch implementation of UDP NAT traversal.
 Two peers behind NAT exchange a link, punch through their firewalls, and hold
 a direct peer-to-peer session — no relay server, no account, no hosted service.
 
@@ -29,9 +29,11 @@ The frame format and handshake are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.m
 
 ## Showcase
 
-<img width="809" height="477" alt="ss" src="https://github.com/user-attachments/assets/fcd8a8ec-d3b8-4af0-a1c7-7688d1a0b9bf" />
+<img width="1870" height="457" alt="screenshot" src="https://github.com/user-attachments/assets/7f0a8a47-1a07-4b9d-86d9-f69862c7f59e" />
 
-You might want to try this with a friend. Instead of the loopback address, you can paste their public endpoint address or their exchange link. If you both punch toward each other's endpoints at the same time, a peer-to-peer connection will be established. You'll then enter a keep-alive session. This session currently serves no purpose. It can be programmed later for file transfers or voice chat... 
+You might want to try this with a friend. If you both punch toward each other's endpoints at the same time, a peer-to-peer connection will be established. 
+You'll then enter a keep-alive session. This session currently serves no purpose. It can be programmed later for file transfers or voice chat, why not... 
+I've lost my interest in those parts.
 
 ## How it works
 
@@ -46,3 +48,4 @@ STUN -> public:port         signaling               STUN -> public:port
       |                                                   |
       +---------------- session (ping/pong) --------------+
 ```
+
