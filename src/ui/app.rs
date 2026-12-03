@@ -3,17 +3,12 @@ use ratatui::crossterm::event::{Event, KeyCode, KeyEventKind, KeyModifiers};
 use crate::net;
 
 pub struct App {
-  peer: SocketAddr,
+  pub peer: SocketAddr,
 }
 
 impl App {
   pub fn new(peer: SocketAddr) -> Self {
     Self { peer }
-  }
-
-  #[allow(unused)]
-  pub fn peer(&self) -> SocketAddr {
-    self.peer
   }
 
   pub fn on_frame(&mut self, _frame: net::Frame) {}
@@ -32,4 +27,3 @@ impl App {
     ctrl_c || matches!(key.code, KeyCode::Esc)
   }
 }
-
