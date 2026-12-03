@@ -33,7 +33,7 @@ Options:
 ";
 
 
-pub mod help {
+pub mod console {
   use std::net::SocketAddr;
   use std::io::{self, Write};
   use crate::{Result, HshError};

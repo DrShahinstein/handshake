@@ -1,5 +1,5 @@
 use std::net::UdpSocket;
-use super::help;
+use super::console;
 use crate::{
   Result, cli, ui,
   net::{self, candidate::Candidates, session::Session},
@@ -12,15 +12,15 @@ pub fn punch(port: u16, target: Option<&str>) -> Result<()> {
   println!("> bound to 0.0.0.0:{port}");
 
   let mut candidates = Candidates::gather(&socket, port);
-  help::show(&candidates);
+  console::show(&candidates);
 
   let input = match target {
     Some(target) => target.to_string(),
-    None         => help::read_peer()?,
+    None         => console::read_peer()?,
   };
 
   if let Some((announced, current)) = candidates.recheck_public(&socket) {
-    help::show_drift(announced, current, &candidates);
+    console::show_drift(announced, current, &candidates);
   }
 
   let peer_addrs = Candidates::resolve_target(&input)?;
